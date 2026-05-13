@@ -1,0 +1,87 @@
+# Advanced Data Structures in Python
+
+A clean, well-documented implementation of core data structures — organized
+for readability, correctness, and CV-ready demonstration.
+
+---
+
+## Project Structure
+
+```
+DataStructures/
+├── Classes/           # Pure data structure implementations
+│   ├── avl_tree.py       — Self-balancing BST       O(log n) all ops
+│   ├── heap.py           — MinHeap, MaxHeap, PQ     O(log n) insert/extract
+│   ├── hash_table.py     — Chaining + Open Addr.    O(1) average all ops
+│   ├── skip_list.py      — Probabilistic sorted list O(log n) expected
+│   ├── bloom_filter.py   — Probabilistic membership  O(k) insert/query
+│   ├── graph.py          — Adjacency list graph       multiple algorithms
+│   ├── trie.py           — Prefix tree               O(L) all ops
+│   └── linked_list.py    — SLL, DLL, LRU Cache
+│
+├── Apps/              # Real-world applications using the structures
+│   ├── task_scheduler.py     — Hospital triage (PriorityQueue)
+│   ├── social_network.py     — Social graph analysis (Graph)
+│   ├── autocomplete_engine.py — Search suggestions (Trie)
+│   └── route_planner.py      — City navigation (Dijkstra / MST)
+│
+└── Tests/             # Unit tests
+    ├── test_avl_tree.py
+    ├── test_heap.py
+    └── test_structures.py    — HashTable, SkipList, Graph, Trie
+```
+
+---
+
+## Data Structures
+
+| Structure      | Insert   | Search   | Delete   | Space  | Key property                    |
+|----------------|----------|----------|----------|--------|---------------------------------|
+| AVL Tree       | O(log n) | O(log n) | O(log n) | O(n)   | Height-balanced BST             |
+| Min/Max Heap   | O(log n) | O(1) min | O(log n) | O(n)   | Priority queue backbone         |
+| Hash Table     | O(1) avg | O(1) avg | O(1) avg | O(n)   | Amortized with resizing         |
+| Skip List      | O(log n) | O(log n) | O(log n) | O(n)   | Probabilistic, elegant          |
+| Bloom Filter   | O(k)     | O(k)     | N/A      | O(m)   | No false negatives              |
+| Graph (adj.)   | O(1)     | O(V+E)   | O(V+E)   | O(V+E) | Flexible, many algorithms       |
+| Trie           | O(L)     | O(L)     | O(L)     | O(n·L) | Prefix queries, autocomplete    |
+| LRU Cache      | O(1)     | O(1)     | O(1)     | O(cap) | DLL + Hash table                |
+
+---
+
+## Graph Algorithms Included
+
+| Algorithm      | Complexity      | Use case                                  |
+|----------------|-----------------|-------------------------------------------|
+| BFS            | O(V + E)        | Shortest path (unweighted), connectivity  |
+| DFS            | O(V + E)        | Cycle detection, topological sort         |
+| Dijkstra       | O((V+E) log V)  | Shortest path (non-negative weights)      |
+| Bellman-Ford   | O(V · E)        | Shortest path (negative weights)          |
+| Kruskal MST    | O(E log E)      | Minimum spanning tree via Union-Find      |
+| Prim MST       | O((V+E) log V)  | Minimum spanning tree via heap            |
+| Topological    | O(V + E)        | DAG ordering (Kahn's algorithm)           |
+
+---
+
+## Installation
+
+```bash
+# Required for BloomFilter only
+pip install mmh3 bitarray
+
+# Run all tests
+python -m pytest Tests/ -v
+
+# Or with unittest
+python -m unittest discover Tests/
+```
+
+---
+
+## Running the Apps
+
+```bash
+python Apps/task_scheduler.py
+python Apps/social_network.py
+python Apps/autocomplete_engine.py
+python Apps/route_planner.py
+```
